@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ovdinea ♡</title>
+<meta name="claude:search" content="A romantic animated page where a pen writes the name Ovdinea in cursive handwriting on load. Glowing rose and gold colors, floating hearts and sparkles, tap to release hearts. Looks like a love letter or digital greeting card.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg1:#2a0a1f;--bg2:#5b1238;--rose:#ff5d8f;--blush:#ffc2d6;--gold:#ffd9a0;--text:#fff0f5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(circle at 20% 20%,#8a1f55 0,transparent 45%),radial-gradient(circle at 80% 80%,#c2355f 0,transparent 40%),linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--text);font-family:'Quicksand',system-ui,sans-serif;overflow:hidden;position:relative}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%}
+.orb{position:fixed;border-radius:50%;filter:blur(60px);opacity:.45;animation:float 12s ease-in-out infinite}
+.o1{width:40vmax;height:40vmax;background:#ff5d8f;left:-10vmax;top:-10vmax}
+.o2{width:35vmax;height:35vmax;background:#ffb36b;right:-12vmax;bottom:-12vmax;animation-delay:-5s}
+@keyframes float{50%{transform:translate(4vmax,3vmax) scale(1.1)}}
+main{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.hello{font-size:clamp(14px,3.5vw,20px);letter-spacing:.35em;text-transform:uppercase;color:var(--blush);opacity:0;animation:fade 1.2s .3s forwards}
+.stage{position:relative;width:min(92vw,900px);margin:6px 0}
+svg#name{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 18px rgba(255,93,143,.75))}
+#pen{position:absolute;left:0;top:0;width:clamp(36px,7vw,64px);pointer-events:none;opacity:0;transform-origin:8% 92%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
+.sub{font-size:clamp(16px,3.8vw,24px);color:var(--gold);opacity:0;animation:fade 1.6s 0s forwards paused;max-width:30em;line-height:1.5}
+.sub.show{animation-play-state:running}
+.heart{display:inline-block;color:var(--rose);animation:beat 1.3s infinite}
+@keyframes beat{15%{transform:scale(1.35)}30%{transform:scale(1)}45%{transform:scale(1.2)}}
+@keyframes fade{to{opacity:1}}
+button{margin-top:26px;font:600 15px 'Quicksand',sans-serif;color:var(--text);background:rgba(255,255,255,.08);border:1px solid rgba(255,194,214,.5);backdrop-filter:blur(8px);padding:11px 22px;border-radius:999px;cursor:pointer;opacity:0;transition:.25s}
+button.show{opacity:1}
+button:hover{background:rgba(255,93,143,.35);transform:translateY(-2px)}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div>
+<canvas id="fx"></canvas>
+<main>
+  <div class="hello">Hey you</div>
+  <div class="stage">
+    <svg id="name" viewBox="0 0 800 260" aria-label="Ovdinea">
+      <defs>
+        <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ffd1e1"/><stop offset=".5" stop-color="#ff7aa5"/><stop offset="1" stop-color="#ffd9a0"/></linearGradient>
+        <clipPath id="reveal"><rect id="rr" x="0" y="0" width="0" height="260"/></clipPath>
+      </defs>
+      <g clip-path="url(#reveal)">
+        <text id="t" x="400" y="175" text-anchor="middle" font-family="'Great Vibes','Brush Script MT',cursive" font-size="160" fill="url(#g)" stroke="#fff5f8" stroke-width="1.2">Ovdinea</text>
+      </g>
+    </svg>
+    <svg id="pen" viewBox="0 0 64 64"><g transform="rotate(0)"><path d="M6 58 L14 36 L44 6 L58 20 L28 50 Z" fill="#ffd9a0" stroke="#fff" stroke-width="1.5"/><path d="M44 6 L58 20 L62 16 Q64 10 58 4 Q52 -2 48 2 Z" fill="#ff5d8f"/><path d="M6 58 L14 36 L28 50 Z" fill="#5b1238"/><circle cx="8" cy="56" r="2.2" fill="#fff"/></g></svg>
+  </div>
+  <div class="sub" id="sub">Every little thing about you is a bit of magic <span class="heart">♥</span></div>
+  <button id="again">Write it again ✎</button>
+</main>
+<script>
+(function(){
+var cv=document.getElementById('fx'),cx=cv.getContext('2d'),W,H,dpr=Math.min(devicePixelRatio||1,2);
+function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+size();addEventListener('resize',size);
+var P=[],mx=.5,my=.5;
+var cols=['#ff5d8f','#ffc2d6','#ffd9a0','#ff8fb3','#fff'];
+function mk(x,y,burst){var a=Math.random()*6.28,s=burst?1+Math.random()*4:0;
+ return{x:x,y:y,vx:burst?Math.cos(a)*s:(Math.random()-.5)*.3,vy:burst?Math.sin(a)*s-1:-(.2+Math.random()*.7),r:burst?7+Math.random()*10:4+Math.random()*12,c:cols[Math.random()*cols.length|0],l:burst?1:2,heart:Math.random()<.6,d:burst?.012:0,ph:Math.random()*6}}
+for(var i=0;i<50;i++)P.push(mk(Math.random()*innerWidth,Math.random()*innerHeight,false));
+function heart(x,y,r){cx.beginPath();cx.moveTo(x,y+r*.35);cx.bezierCurveTo(x-r,y-r*.5,x-r*.6,y-r*1.1,x,y-r*.45);cx.bezierCurveTo(x+r*.6,y-r*1.1,x+r,y-r*.5,x,y+r*.35);cx.fill()}
+function star(x,y,r){cx.beginPath();for(var i=0;i<8;i++){var a=i*Math.PI/4,k=i%2?r*.3:r;cx.lineTo(x+Math.cos(a)*k,y+Math.sin(a)*k)}cx.closePath();cx.fill()}
+function loop(t){cx.clearRect(0,0,W,H);
+ for(var i=P.length-1;i>=0;i--){var p=P[i];p.x+=p.vx+Math.sin(t/900+p.ph)*.3+(mx-.5)*.6;p.y+=p.vy;
+  if(p.d){p.l-=p.d;p.vy+=.04;if(p.l<=0){P.splice(i,1);continue}}
+  else if(p.y<-20){p.y=H+20;p.x=Math.random()*W}
+  cx.globalAlpha=p.d?Math.max(p.l,0):.35+.35*Math.sin(t/700+p.ph);cx.fillStyle=p.c;cx.shadowColor=p.c;cx.shadowBlur=14;
+  p.heart?heart(p.x,p.y,p.r):star(p.x,p.y,p.r)}
+ cx.globalAlpha=1;cx.shadowBlur=0;requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+addEventListener('pointermove',function(e){mx=e.clientX/W;my=e.clientY/H;document.querySelector('.stage').style.transform='translate('+(mx-.5)*14+'px,'+(my-.5)*10+'px)'});
+function burst(x,y,n){for(var i=0;i<n;i++){var p=mk(x,y,true);p.heart=Math.random()<.75;P.push(p)}}
+addEventListener('pointerdown',function(e){burst(e.clientX,e.clientY,18)});
+
+var rr=document.getElementById('rr'),pen=document.getElementById('pen'),svg=document.getElementById('name'),
+    stage=document.querySelector('.stage'),sub=document.getElementById('sub'),btn=document.getElementById('again'),raf;
+function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+function write(){
+ cancelAnimationFrame(raf);sub.classList.remove('show');btn.classList.remove('show');
+ var bb=document.getElementById('t').getBBox(),x0=bb.x-10,x1=bb.x+bb.width+10,dur=4200,st=performance.now();
+ rr.setAttribute('width',0);rr.setAttribute('x',x0);pen.style.opacity=1;
+ function step(now){
+  var k=Math.min((now-st)/dur,1),e=ease(k),x=x0+(x1-x0)*e;
+  rr.setAttribute('width',x-x0);
+  var sc=stage.clientWidth/800,wob=Math.sin(k*38)*22+Math.sin(k*13)*10;
+  var px=x*sc,py=(150+wob*(1-k*.3))*sc;
+  pen.style.transform='translate('+(px-pen.clientWidth*.08)+'px,'+(py-pen.clientHeight*.92)+'px) rotate('+(Math.sin(k*30)*6)+'deg)';
+  var r=svg.getBoundingClientRect(),sr=stage.getBoundingClientRect();
+  if(Math.random()<.5){var s=mk(sr.left+px,sr.top+py,true);s.heart=false;s.r=3+Math.random()*5;s.vy=-Math.random()*1.5;s.l=.7;P.push(s)}
+  if(k<1)raf=requestAnimationFrame(step);
+  else{pen.style.transition='opacity .8s,transform .8s';pen.style.opacity=0;
+   burst(sr.left+sr.width/2,sr.top+sr.height/2,40);sub.classList.add('show');btn.classList.add('show');
+   setTimeout(function(){pen.style.transition=''},900)}
+ }
+ raf=requestAnimationFrame(step)}
+btn.addEventListener('click',write);
+(document.fonts&&document.fonts.load?document.fonts.load('160px "Great Vibes"'):Promise.resolve()).catch(function(){}).then(function(){setTimeout(write,500)});
+})();
+</script>
+</body>
+</html>
